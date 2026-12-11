@@ -2,11 +2,15 @@
   command = "npm run build"
   publish = "dist"
 
+[functions]
+  directory = "netlify/functions"
+
 [build.environment]
-  # El paisaje original se incluye como archivo estático para no depender de Lovable.
+  # El paisaje original se incluye como archivo estático para el despliegue portable.
   VITE_NETLIFY_EXPORT = "true"
   # Activar SOLO después de habilitar la detección en Netlify y volver a desplegar.
   VITE_NETLIFY_FORMS_ENABLED = "false"
+  VITE_PETITION_COUNT_ENABLED = "true"
 
 [[redirects]]
   from = "/*"

@@ -5,7 +5,7 @@ const root = process.cwd();
 const client = path.join(root, 'dist/client');
 try { await access(path.join(client, 'index.html')); }
 catch { throw new Error('Falta dist/client/index.html: activa el prerender de / antes de exportar a Netlify.'); }
-// El runtime de Lovable conserva dist/client; Netlify recibe una copia estática en dist/.
+// La compilación conserva dist/client y Netlify recibe una copia estática en dist/.
 await cp(client, path.join(root, 'dist'), { recursive: true });
 const hiddenForm = await readFile(path.join(root, 'index.html'), 'utf8');
 for (const file of ['dist/index.html', 'dist/client/index.html']) {

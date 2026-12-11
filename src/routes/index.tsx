@@ -33,7 +33,7 @@ function Index() {
         <h2>A los pies de Jesús</h2>
         <p className="hero-intro">Hay cargas que llevamos en silencio, preocupaciones que nadie conoce y peticiones que solo Dios entiende. Hoy queremos unirnos como iglesia y presentar cada una de ellas delante de Él.</p>
         {!closed && <Button variant="prayer" size="lg" className="hero-cta" onClick={goToPetition}><Heart size={16} />DEPOSITAR MI PETICIÓN<ArrowDown size={16} /></Button>}
-        <p className="hero-reassurance"><ShieldCheck size={13} />Sin nombres. Sin juicios. Solo fe.</p>
+        <p className="hero-reassurance"><ShieldCheck size={13} />Todas las peticiones son privadas y serán quemadas en el evento.</p>
       </div>
       <div className="hero-bottom"><div className="venue-details"><MapPin size={17} /><div><span>{eventConfig.venue}</span><small>Kansas City, Missouri</small></div></div><span className="hero-verse">«Venid a mí todos los que estáis trabajados y cargados...»<small>MATEO 11:28</small></span><Button variant="ghost" className="scroll-hint" onClick={goToPetition} aria-label="Ir a la sección de oración"><ArrowDown size={17} /></Button></div>
     </section>
@@ -42,6 +42,6 @@ function Index() {
       {closed ? <div className="closed-experience"><StarMark className="section-star" /><span className="eyebrow">ES MOMENTO DE ORAR</span><h2>En las manos de Dios.</h2><p>Hoy presentamos nuestras cargas, nuestras preocupaciones y nuestros anhelos delante de Dios.</p><blockquote>Una iglesia. Una oración. Una esperanza. Jesús.</blockquote><p className="privacy-line">La recepción de peticiones ha finalizado.</p></div> : <PetitionForm />}
     </section>
     <section className="scripture-section"><StarMark /><blockquote>«Echando toda vuestra ansiedad sobre él,<br />porque él tiene cuidado de vosotros».</blockquote><cite>1 PEDRO 5:7</cite></section>
-    <footer className="site-footer"><div className="footer-brand"><StarMark /><span>La esperanza tiene nombre. <em>Jesús.</em></span></div><span>{eventConfig.venue}<small>{eventConfig.address}</small></span><Link to="/proyeccion">Modo proyección <ArrowUpRight size={13} /></Link><p>Las peticiones no se publican. El proveedor de alojamiento puede procesar registros técnicos de conexión.</p></footer>
+    <footer className="site-footer"><div className="footer-brand"><StarMark /><span>La esperanza tiene nombre. <em>Jesús.</em></span></div><span>{eventConfig.venue}<small>{eventConfig.address}</small></span><Link to="/proyeccion">Modo proyección <ArrowUpRight size={13} /></Link><p>Todas las peticiones son privadas y serán quemadas en el evento. El proveedor de alojamiento puede procesar registros técnicos de conexión.</p></footer>
   </main>;
 }

@@ -6,8 +6,10 @@ export const eventConfig = {
   prayerTime: '18:00',
   venue: 'Iglesia Adventista Riverside',
   address: '1104 NE Vivion Rd, Kansas City, MO 64118',
-  // El contador global permanece desactivado: nunca se inventan cantidades.
-  petitionCount: { enabled: false, endpoint: '/.netlify/functions/petition-count' },
+  petitionCount: {
+    enabled: import.meta.env.VITE_PETITION_COUNT_ENABLED === 'true',
+    endpoint: '/.netlify/functions/petition-count',
+  },
 } as const;
 
 export type EventPhase = 'unconfirmed' | 'before' | 'gathering' | 'prayer';

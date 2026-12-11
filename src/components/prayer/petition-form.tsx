@@ -23,7 +23,7 @@ export function PetitionForm() {
   }
   if (status === 'success') return <div className="petition-success" role="status">
     <div className="success-symbol"><Check size={30} /></div><span className="eyebrow">EN SUS MANOS</span>
-    <h2>Tu petición ha sido depositada.</h2><p>Lo que hoy has puesto delante de Dios será presentado en oración junto a toda nuestra iglesia.</p>
+    <h2>Tu petición ha sido depositada.</h2><p>Tu petición permanecerá privada, será presentada en oración junto a toda nuestra iglesia y será quemada durante el evento.</p>
     <strong>Dios conoce tu corazón.</strong><blockquote>«Echando toda vuestra ansiedad sobre él, porque él tiene cuidado de vosotros».<cite>1 Pedro 5:7</cite></blockquote>
     <Button variant="prayerOutline" onClick={() => { setStatus('idle'); setError(''); setHoneypot(''); }}>Depositar otra petición <ArrowRight /></Button>
   </div>;
@@ -34,7 +34,7 @@ export function PetitionForm() {
       <div className={`prayer-field ${status === 'error' ? 'prayer-field-error' : ''}`}><label htmlFor="peticion" className="sr-only">Tu petición de oración</label>
         <textarea ref={textArea} id="peticion" name="peticion" placeholder="Señor, hoy quiero poner en tus manos..." required maxLength={3000} value={petition} disabled={status === 'sending'} aria-invalid={Boolean(error)} aria-describedby="petition-guidance petition-error" onChange={e => { setPetition(e.target.value); if (error) { setError(''); setStatus('idle'); } }} />
         <span className="character-count">{petition.length} / 3000</span></div>
-      <p className="privacy-line"><LockKeyhole size={14} /><span>Tu petición es confidencial. No solicitamos tu identidad y no será publicada.</span></p>
+      <p className="privacy-line"><LockKeyhole size={14} /><span>Todas las peticiones son privadas. No solicitamos tu identidad, no se publicarán y serán quemadas en el evento.</span></p>
       <p className="petition-guidance" id="petition-guidance">Evita incluir nombres completos u otros datos que puedan identificarte a ti o a otras personas.</p>
       {error && <p className="petition-error" id="petition-error" role="alert">{error}</p>}
       <Button type="submit" variant="prayer" size="lg" className="submit-prayer" disabled={status === 'sending'}>{status === 'sending' ? <LoaderCircle className="animate-spin" /> : status === 'error' ? <RotateCcw /> : <Heart />}{status === 'sending' ? 'ENTREGANDO TU PETICIÓN...' : status === 'error' ? 'VOLVER A INTENTAR' : 'ENTREGAR MI PETICIÓN'}{status !== 'sending' && <ArrowRight />}</Button>

@@ -6,11 +6,11 @@ Experiencia de oración de **LA ESPERANZA TIENE NOMBRE: JESÚS**, para la Iglesi
 
 Las peticiones se envían exclusivamente a **Netlify Forms**, al formulario **peticiones**. No hay registro de usuarios, panel administrativo propio, almacenamiento local, base de datos adicional, analítica ni seguimiento. El texto permanece únicamente en memoria durante la escritura y los reintentos; desaparece de la interfaz tras una respuesta exitosa. El hosting puede procesar registros técnicos: no se promete anonimato absoluto. No se solicitan datos de identidad.
 
-La vista previa de Lovable **no almacena peticiones en Netlify** y no muestra éxitos simulados. La recepción real necesita un despliegue en Netlify con detección de formularios activada. No se han verificado entregas reales en un proyecto de Netlify desde este entorno. No hay correos automáticos configurados.
+La vista previa local **no almacena peticiones en Netlify** y no muestra éxitos simulados. La recepción real necesita un despliegue en Netlify con detección de formularios activada. No se han verificado entregas reales en un proyecto de Netlify desde este entorno. No hay correos automáticos configurados.
 
 ## 1. Exportar a GitHub
 
-Conecta GitHub desde la configuración del proyecto de Lovable y exporta el repositorio. También puedes descargar el código y subirlo a tu propio repositorio. Conserva `src/assets/belen-export.webp`: es el paisaje generado original incluido para que Netlify no dependa de las direcciones internas de Lovable. El puntero CDN se usa solo en la vista previa.
+Conecta este repositorio a GitHub y luego impórtalo en Netlify. Conserva `src/assets/belen-export.webp`: es el paisaje portable incluido en el despliegue.
 
 ## 2. Importar en Netlify
 
@@ -23,7 +23,7 @@ En Netlify elige **Add new project → Import an existing project**, conecta Git
 - Node.js: 22 o posterior.
 - `netlify.toml` contiene las opciones del despliegue y la reescritura de rutas.
 
-La aplicación mantiene React, TypeScript, Tailwind y TanStack Start (la estructura del proyecto de Lovable). Las páginas `/` y `/proyeccion` se generan como HTML estático; Netlify no necesita ejecutar un servidor de la aplicación. `postbuild` copia `dist/client` a `dist` e inserta el formulario de `index.html` fuera de la aplicación React. También verifica que `dist/index.html` incluya `data-netlify="true"` y `name="peticiones"`. El formulario estático y el visible comparten los campos `form-name`, `bot-field` y `peticion`.
+La aplicación mantiene React, TypeScript, Tailwind y TanStack Start. Las páginas `/` y `/proyeccion` se generan como HTML estático; Netlify no necesita ejecutar un servidor de la aplicación. `postbuild` copia `dist/client` a `dist` e inserta el formulario de `index.html` fuera de la aplicación React. También verifica que `dist/index.html` incluya `data-netlify="true"` y `name="peticiones"`. El formulario estático y el visible comparten los campos `form-name`, `bot-field` y `peticion`.
 
 No ejecutes solo `vite build` para exportar: `npm run build` también ejecuta la preparación final.
 
@@ -43,7 +43,7 @@ Guarda el cambio en GitHub y vuelve a desplegar. `VITE_NETLIFY_EXPORT = "true"` 
 
 ## 6. Enviar una petición de prueba
 
-Abre el dominio **publicado por Netlify** (no la vista previa de Lovable), escribe una petición sin datos reales, por ejemplo «Prueba de recepción, puede eliminarse», y pulsa **ENTREGAR MI PETICIÓN**. Comprueba que aparezca la confirmación. Si falla, el texto se conserva en la pestaña y puedes reintentar. No se almacena en localStorage o sessionStorage.
+Abre el dominio **publicado por Netlify**, escribe una petición sin datos reales, por ejemplo «Prueba de recepción, puede eliminarse», y pulsa **ENTREGAR MI PETICIÓN**. Comprueba que aparezca la confirmación. Si falla, el texto se conserva en la pestaña y puedes reintentar. No se almacena en localStorage o sessionStorage.
 
 ## 7. Confirmar la recepción
 
@@ -90,7 +90,13 @@ Desde el panel privado de Netlify elimina manualmente las peticiones después de
 
 ## Contador opcional
 
-`eventConfig.petitionCount.enabled` es `false`. El sitio funciona sin contador global y no inventa cifras. Para habilitarlo en el futuro hace falta implementar una Netlify Function privada en su lógica que consulte la API con un token en las variables de entorno del servidor, y exponga al público **exclusivamente** `{ "count": entero }`. La función no está implementada ni necesaria para la experiencia actual. Nunca expongas token o contenido de peticiones al navegador.
+El contador consulta Netlify Forms mediante `netlify/functions/petition-count.mjs` y expone al navegador **exclusivamente** `{ "count": entero }`. Para activarlo, configura en Netlify estas variables privadas del entorno:
+
+- `NETLIFY_ACCESS_TOKEN`: token personal de API de Netlify.
+- `NETLIFY_SITE_ID`: ID del sitio que contiene el formulario.
+- `NETLIFY_FORMS_FORM_ID` (opcional): ID del formulario `peticiones`. Si se omite, la función lo busca por nombre.
+
+Mantén `VITE_PETITION_COUNT_ENABLED = "true"` solo en el despliegue que debe mostrar el contador. Nunca uses el token de Netlify como variable `VITE_*`: debe permanecer disponible únicamente para la función del servidor. El contador se actualiza cada minuto y no muestra ni consulta el texto de las peticiones.
 
 ## Desarrollo y pruebas
 

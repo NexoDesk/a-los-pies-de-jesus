@@ -1,8 +1,7 @@
-import landscape from '@/assets/belen.webp.asset.json';
-import portableLandscape from '@/assets/belen-export.webp';
+import landscape from '@/assets/belen-export.webp';
 export function Atmosphere({ projection = false }: { projection?: boolean }) {
   return <div className={`atmosphere ${projection ? 'atmosphere-projection' : ''}`} aria-hidden="true">
-    <img src={import.meta.env['VITE_NETLIFY_EXPORT'] === 'true' ? portableLandscape : landscape.url} alt="" fetchPriority="high" />
+    <img src={landscape} alt="" fetchPriority="high" />
     <div className="atmosphere-shade" />
     <div className="golden-dust">{Array.from({ length: 14 }, (_, i) => <i key={i} />)}</div>
   </div>;
