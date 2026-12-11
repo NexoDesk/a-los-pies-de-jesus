@@ -1,156 +1,265 @@
-/*
- * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
- * - Keep every @import in this top block, above @theme and the rest of the file. Install an
- *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
- *   build resolves @import from the filesystem. Load those with a <link> in the head() of
- *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
- */
 @import "tailwindcss" source(none);
-@source "../src";
 @import "tw-animate-css";
-
+@source "../src";
 @custom-variant dark (&:is(.dark *));
 
-/*
- * Design system definition.
- *
- * The design lives in this file: oklch color tokens on the shadcn variables
- * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
- * new tokens as needed, font tokens, and custom styles and animations.
- *
- * The @theme inline block maps CSS custom properties to Tailwind utility
- * classes (e.g. --color-primary -> bg-primary, text-primary).
- *
- * The :root and .dark blocks define the actual color values using oklch.
- * All colors MUST use oklch format.
- *
- * To add a new semantic color:
- * 1. Add the variable to :root (light value) and .dark (dark value)
- * 2. Register it in @theme inline as --color-<name>: var(--<name>)
- */
-
 @theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-spiritual: 'Cormorant Garamond', Georgia, serif;
+  --font-script: 'Great Vibes', cursive;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
+  --color-accent-foreground: var(--foreground);
+  --color-card: var(--background);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--background);
+  --color-popover-foreground: var(--foreground);
   --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-ring-offset-background: var(--background);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
+  --color-input: var(--border);
+  --color-ring: var(--primary);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--foreground);
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
 }
-
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+  --background: oklch(0.188 0.043 258);
+  --foreground: oklch(0.936 0.034 84);
+  --primary: oklch(0.748 0.118 80);
+  --primary-foreground: oklch(0.225 0.038 258);
+  --secondary: oklch(0.266 0.062 254);
+  --muted: oklch(0.246 0.039 257);
+  --muted-foreground: oklch(0.73 0.026 83);
+  --accent: oklch(0.32 0.045 258);
+  --border: oklch(0.748 0.118 80 / 0.21);
+  --destructive: oklch(0.74 0.12 28);
+  --gold-light: oklch(0.884 0.095 85);
+  --gold-deep: oklch(0.64 0.112 79);
+  --deep-red: oklch(0.419 0.141 26);
+  --surface-form: oklch(0.218 0.034 255);
+  --qr-paper: oklch(0.985 0.009 85);
+  --qr-ink: oklch(0.17 0.03 258);
+  --hero-overlay: linear-gradient(90deg, oklch(0.17 0.043 258 / .88) 0%, oklch(0.18 0.043 258 / .75) 36%, oklch(0.18 0.043 258 / .18) 75%);
+  --hero-fade: linear-gradient(0deg, var(--background), oklch(0.188 0.043 258 / .2) 28%, transparent 60%);
+  --gold-gradient: linear-gradient(115deg, var(--gold-light), var(--primary) 60%, var(--gold-deep));
+  --button-shadow: 0 4px 25px oklch(0.748 0.118 80 / .12);
+  --radius: 6px;
 }
-
-.dark {
-  color-scheme: dark;
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
-}
-
 @layer base {
-  * {
-    border-color: var(--color-border);
-  }
-
-  body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
-  }
+  * { border-color: var(--border); }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--background); color: var(--foreground); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  button, a, textarea { -webkit-tap-highlight-color: transparent; }
+  button, a { touch-action: manipulation; }
+  ::selection { background: var(--primary); color: var(--primary-foreground); }
+  :focus-visible { outline: 2px solid var(--gold-light); outline-offset: 5px; }
 }
+.prayer-site { overflow: clip; }
+.hero-section { position: relative; min-height: 790px; height: min(900px, 95svh); isolation: isolate; display: flex; flex-direction: column; }
+.atmosphere { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: var(--secondary); }
+.atmosphere > img { height: 100%; width: 100%; object-fit: cover; object-position: center; }
+.atmosphere-shade { position: absolute; inset: 0; background: var(--hero-overlay); }
+.atmosphere-shade::after { content: ''; position: absolute; inset: 0; background: var(--hero-fade); }
+.site-header { width: 100%; max-width: 1520px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 30px 5%; gap: 20px; position: relative; z-index: 2; }
+.brand { display: inline-flex; align-items: center; gap: 12px; color: var(--foreground); text-decoration: none; font-family: var(--font-spiritual); font-size: 23px; }
+.brand svg { width: 27px; height: 34px; color: var(--primary); }
+.header-celebration { font-size: 10px; letter-spacing: 0; color: var(--muted-foreground); }
+.header-celebration span { border-left: 1px solid var(--border); padding-left: 12px; margin-left: 12px; color: var(--primary); }
+.projection-link { color: var(--muted-foreground); font-size: 11px; font-weight: 400; }
+.hero-content { width: 590px; max-width: calc(100% - 10%); margin: auto 0 auto 9%; padding: 24px 0 35px; animation: enter 1.2s ease both; }
+.hero-eyebrow { display: flex; align-items: center; gap: 13px; color: var(--gold-light); }
+.hero-eyebrow > span { width: 25px; height: 1px; background: var(--primary); }
+.hero-eyebrow p, .eyebrow { font-size: 10px; font-weight: 500; line-height: 1.7; letter-spacing: 0; }
+.hero-content h1 { margin: 27px 0 0; font-family: var(--font-display); font-size: 45px; font-weight: 400; line-height: 1.24; }
+.hero-content h1 > span { display: block; }
+.hero-content h1 > span:nth-child(2) { color: var(--gold-light); }
+.hero-content h1 em { display: block; font-family: var(--font-script); font-size: 113px; color: var(--primary); font-weight: 400; line-height: 1.08; margin: 8px 0 0 75px; }
+.hero-divider { display: flex; align-items: center; gap: 12px; width: 290px; margin: 9px 0 23px 35px; }
+.hero-divider > span { height: 1px; background: var(--border); flex: 1; }
+.hero-divider svg { width: 15px; height: 19px; color: var(--primary); }
+.hero-content h2 { font-family: var(--font-spiritual); font-size: 31px; font-weight: 400; margin: 0 0 13px; }
+.hero-intro { font-family: var(--font-spiritual); font-size: 21px; line-height: 1.5; max-width: 420px; color: var(--foreground); margin: 0 0 28px; }
+.prayer-button { background: var(--gold-gradient); color: var(--primary-foreground); box-shadow: var(--button-shadow); border: 1px solid var(--primary); border-radius: 4px; font-size: 11px; font-weight: 600; min-height: 49px; gap: 14px; transition: filter .25s, transform .25s; }
+.prayer-button:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.prayer-outline-button { color: var(--gold-light); background: transparent; border: 1px solid var(--border); min-height: 46px; padding: 0 22px; }
+.prayer-outline-button:hover { background: var(--muted); }
+.hero-cta { padding: 0 25px; }
+.hero-reassurance { display: flex; align-items: center; gap: 7px; font-size: 10px; color: var(--muted-foreground); margin: 13px 0 0 5px; }
+.hero-bottom { display: flex; align-items: center; justify-content: space-between; gap: 25px; margin: 0 5% 26px; padding-top: 23px; border-top: 1px solid var(--border); }
+.venue-details { display: flex; align-items: center; gap: 10px; color: var(--primary); }
+.venue-details span { display: block; color: var(--foreground); font-size: 11px; }
+.venue-details small { display: block; color: var(--muted-foreground); font-size: 10px; margin-top: 5px; }
+.hero-verse { text-align: center; color: var(--foreground); font-size: 17px; font-style: italic; font-family: var(--font-spiritual); }
+.hero-verse small { display: block; font-family: var(--font-sans); font-size: 8px; font-style: normal; color: var(--primary); margin-top: 7px; }
+.scroll-hint { color: var(--primary); width: 37px; height: 37px; border: 1px solid var(--border); border-radius: 50%; padding: 0; }
+.event-band { border-bottom: 1px solid var(--border); padding: 35px 20px 33px; text-align: center; background: var(--background); }
+.countdown-caption { color: var(--muted-foreground); font-size: 9px; margin: 0 0 20px; font-weight: 400; }
+.countdown-numbers { display: flex; justify-content: center; gap: 32px; }
+.countdown-part { position: relative; min-width: 65px; display: flex; flex-direction: column; gap: 5px; }
+.countdown-value { font-family: var(--font-display); color: var(--gold-light); font-size: 36px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.countdown-colon { position: absolute; left: -19px; top: 0; color: var(--primary); font-family: var(--font-spiritual); font-size: 29px; opacity: .6; }
+.countdown-label { font-size: 8px; color: var(--muted-foreground); }
+.countdown-note { font-size: 10px; color: var(--muted-foreground); margin: 21px 0 0; }
+.event-pending { font-family: var(--font-spiritual); font-size: 24px; color: var(--gold-light); }
+.petition-section { position: relative; padding: 75px 24px 60px; scroll-margin-top: 24px; background: var(--background); }
+.petition-inner { max-width: 610px; margin: 0 auto; }
+.section-heading { text-align: center; margin-bottom: 31px; }
+.section-star { width: 25px; height: 32px; color: var(--primary); display: block; margin: 0 auto 17px; }
+.eyebrow { color: var(--primary); }
+.section-heading h2, .petition-success h2, .closed-experience h2 { font-family: var(--font-spiritual); font-size: 42px; font-weight: 400; line-height: 1.15; margin: 14px 0 16px; }
+.section-heading > p { font-family: var(--font-spiritual); font-size: 21px; line-height: 1.45; color: var(--muted-foreground); margin: 0; }
+.prayer-field { position: relative; border: 1px solid var(--border); border-radius: 6px; background: var(--surface-form); transition: border-color .2s; }
+.prayer-field:focus-within { border-color: var(--primary); }
+.prayer-field-error { border-color: var(--destructive); }
+.prayer-field textarea { display: block; width: 100%; resize: vertical; min-height: 193px; max-height: 500px; padding: 23px 24px 42px; font-family: var(--font-spiritual); font-size: 22px; line-height: 1.45; background: transparent; color: var(--foreground); border: 0; outline: 0; }
+.prayer-field textarea::placeholder { color: var(--muted-foreground); font-style: italic; opacity: .8; }
+.character-count { position: absolute; bottom: 14px; right: 18px; font-size: 9px; color: var(--muted-foreground); }
+.privacy-line { display: flex; align-items: center; justify-content: center; gap: 7px; color: var(--muted-foreground); font-size: 10px; line-height: 1.7; margin: 16px 0 7px; }
+.privacy-line svg { color: var(--primary); flex-shrink: 0; }
+.petition-guidance { font-size: 9px; line-height: 1.7; color: var(--muted-foreground); text-align: center; margin: 0 auto; max-width: 520px; opacity: .75; }
+.submit-prayer { display: flex; width: 100%; margin-top: 27px; height: 50px; }
+.submit-prayer > svg:last-child { margin-left: auto; }
+.submit-prayer > svg:first-child { margin-right: auto; }
+.form-footnote { font-family: var(--font-spiritual); color: var(--muted-foreground); font-size: 17px; font-style: italic; text-align: center; margin: 15px 0 0; }
+.preview-notice { font-size: 10px; line-height: 1.7; text-align: center; max-width: 470px; margin: 22px auto 0; color: var(--muted-foreground); border-top: 1px solid var(--border); padding-top: 15px; }
+.petition-error { color: var(--destructive); font-size: 12px; line-height: 1.6; text-align: center; margin-top: 16px; }
+.honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.scripture-section { text-align: center; padding: 35px 24px 64px; }
+.scripture-section > svg { color: var(--primary); width: 15px; height: 22px; margin: 0 auto 16px; }
+.scripture-section blockquote { font-family: var(--font-spiritual); font-size: 26px; font-style: italic; line-height: 1.45; margin: 0 0 19px; color: var(--foreground); }
+.scripture-section cite { font-size: 9px; font-style: normal; color: var(--primary); }
+.site-footer { border-top: 1px solid var(--border); margin: 0 5%; padding: 29px 0 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 22px; }
+.footer-brand { display: flex; align-items: center; gap: 9px; font-family: var(--font-spiritual); font-size: 17px; }
+.footer-brand > svg { width: 18px; height: 25px; color: var(--primary); }
+.footer-brand em { color: var(--primary); }
+.site-footer > span { font-size: 10px; text-align: center; color: var(--muted-foreground); }
+.site-footer small { display: block; font-size: 9px; margin-top: 5px; }
+.site-footer > a { display: flex; align-items: center; gap: 5px; color: var(--muted-foreground); font-size: 10px; }
+.site-footer > p { width: 100%; text-align: center; font-size: 9px; line-height: 1.6; color: var(--muted-foreground); opacity: .65; margin: 6px 0 0; }
+.golden-dust { position: absolute; inset: 0; pointer-events: none; }
+.golden-dust i { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: var(--gold-light); left: 15%; top: 80%; opacity: 0; animation: drift 11s linear infinite; }
+.golden-dust i:nth-child(2n) { left: 27%; top: 70%; animation-delay: -4s; }
+.golden-dust i:nth-child(3n) { left: 58%; top: 84%; animation-delay: -7s; }
+.golden-dust i:nth-child(4n) { left: 78%; top: 63%; animation-delay: -2s; }
+.golden-dust i:nth-child(5n) { left: 90%; top: 90%; animation-delay: -9s; }
+.golden-dust i:nth-child(7n) { left: 44%; top: 55%; animation-delay: -5s; }
+.petition-success { max-width: 620px; margin: 0 auto; text-align: center; animation: enter .9s ease both; }
+.success-symbol { width: 65px; height: 65px; display: grid; place-items: center; margin: 0 auto 24px; border: 1px solid var(--primary); color: var(--gold-light); border-radius: 50%; box-shadow: 0 0 45px oklch(0.748 0.118 80 / .16); animation: release 1.3s ease both; }
+.petition-success > p, .closed-experience > p { font-family: var(--font-spiritual); font-size: 23px; line-height: 1.5; color: var(--muted-foreground); }
+.petition-success > strong { display: block; font-family: var(--font-spiritual); font-weight: 500; font-size: 28px; color: var(--gold-light); margin: 28px 0; }
+.petition-success blockquote { font-family: var(--font-spiritual); font-size: 22px; font-style: italic; line-height: 1.4; margin: 0 0 30px; }
+.petition-success cite { display: block; font-family: var(--font-sans); font-size: 10px; font-style: normal; margin-top: 12px; color: var(--primary); }
+.closed-experience { text-align: center; max-width: 650px; margin: 0 auto; }
+.closed-experience blockquote { font-family: var(--font-spiritual); font-size: 29px; color: var(--gold-light); }
+.prayer-moment > p { font-family: var(--font-spiritual); font-size: 23px; margin: 10px 0; }
+.petition-count { text-align: center; color: var(--gold-light); margin-top: 20px; }
+.petition-count strong { display: block; font-family: var(--font-display); font-size: 35px; }
+.petition-count span, .petition-count p { font-size: 11px; color: var(--muted-foreground); }
+.projection-page { min-height: 100svh; display: grid; place-items: center; background: var(--background); }
+.projection-screen { position: relative; width: 100%; max-height: 100svh; aspect-ratio: 16 / 9; isolation: isolate; overflow: hidden; }
+.atmosphere-projection .atmosphere-shade { background: var(--hero-overlay); }
+.projection-main { position: absolute; top: 9%; left: 9%; width: 53%; text-align: center; }
+.projection-star { width: 31px; height: 37px; color: var(--primary); margin: 0 auto 20px; }
+.projection-main .eyebrow { font-size: 12px; }
+.projection-main h1 { font-family: var(--font-display); font-size: 44px; font-weight: 400; line-height: 1.25; margin-top: 22px; }
+.projection-main h1 em { display: block; font-family: var(--font-script); font-size: 115px; font-weight: 400; color: var(--primary); line-height: 1.2; margin-top: 7px; }
+.projection-subtitle { font-family: var(--font-spiritual); font-size: 28px; margin: 1px 0 30px; }
+.countdown-projection .countdown-caption { font-size: 10px; }
+.countdown-projection .countdown-value { font-size: 43px; }
+.projection-qr { position: absolute; right: 8%; bottom: 12%; text-align: center; }
+.qr-paper { border-radius: 4px; padding: 15px; background: var(--qr-paper); width: 194px; margin: auto; }
+.qr-paper svg { display: block; }
+.qr-paper svg path:first-of-type { fill: var(--qr-paper); }
+.qr-paper svg path:last-of-type { fill: var(--qr-ink); }
+.projection-qr p { font-family: var(--font-spiritual); font-size: 23px; line-height: 1.25; margin: 15px 0 8px; }
+.projection-qr > span { color: var(--gold-light); font-size: 10px; }
+.projection-bottom { position: absolute; bottom: 5%; left: 0; width: 100%; text-align: center; font-size: 10px; color: var(--gold-light); }
+.fullscreen-control { position: absolute; right: 22px; top: 22px; color: var(--foreground); opacity: .65; }
+.fullscreen-error { position: absolute; right: 20px; top: 65px; font-size: 11px; max-width: 240px; color: var(--foreground); }
+.projection-prayer > p { font-family: var(--font-spiritual); font-size: 29px; line-height: 1.4; }
+.projection-prayer > small { color: var(--muted-foreground); font-size: 12px; }
+@keyframes enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes release { from { opacity: 0; transform: translateY(16px) scale(.8); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes drift { 0% { opacity: 0; transform: translate(0, 0); } 20% { opacity: .5; } 75% { opacity: .3; } 100% { opacity: 0; transform: translate(25px, -130px); } }
+@media (min-width: 1600px) { .hero-content { margin-left: max(9%, calc((100% - 1240px) / 2)); } }
+@media (max-width: 1024px) {
+  .hero-content { margin-left: 7%; width: 510px; }
+  .hero-content h1 { font-size: 39px; }
+  .hero-content h1 em { font-size: 103px; }
+  .hero-intro { max-width: 390px; }
+  .projection-main { top: 8%; left: 5%; }
+  .projection-main h1 { font-size: 31px; margin-top: 12px; }
+  .projection-main h1 em { font-size: 82px; }
+  .projection-star { margin-bottom: 8px; width: 22px; height: 27px; }
+  .projection-subtitle { font-size: 23px; margin-bottom: 17px; }
+  .projection-qr { right: 7%; bottom: 15%; }
+  .qr-paper { width: 150px; padding: 12px; }
+  .qr-paper svg { width: 126px; height: 126px; }
+  .projection-qr p { font-size: 19px; }
+  .countdown-projection .countdown-value { font-size: 31px; }
+  .countdown-projection .countdown-note { font-size: 9px; margin-top: 13px; }
+}
+@media (max-width: 640px) {
+  .hero-section { min-height: 840px; height: auto; }
+  .atmosphere > img { object-position: 67% center; }
+  .atmosphere-shade { background: linear-gradient(180deg, oklch(0.188 0.043 258 / .71), oklch(0.188 0.043 258 / .65) 55%, oklch(0.188 0.043 258 / .18)); }
+  .site-header { padding: 22px 23px; gap: 12px; }
+  .brand { font-size: 19px; gap: 8px; }
+  .brand svg { width: 22px; height: 27px; }
+  .header-celebration { display: none; }
+  .projection-link { width: 36px; height: 36px; padding: 0; }
+  .projection-link span, .projection-link svg:last-child { display: none; }
+  .hero-content { width: auto; max-width: none; margin: 36px 23px 140px; padding: 0; text-align: center; }
+  .hero-eyebrow { justify-content: center; gap: 7px; }
+  .hero-eyebrow > span { width: 17px; }
+  .hero-eyebrow p { font-size: 9px; }
+  .hero-content h1 { font-size: 32px; line-height: 1.3; margin-top: 24px; }
+  .hero-content h1 em { font-size: 100px; margin: 9px 0 0; }
+  .hero-divider { width: 230px; margin: 9px auto 22px; }
+  .hero-content h2 { font-size: 30px; }
+  .hero-intro { max-width: 330px; font-size: 20px; line-height: 1.45; margin: 0 auto 25px; }
+  .hero-cta { padding: 0 20px; font-size: 10px; }
+  .hero-reassurance { justify-content: center; margin-left: 0; }
+  .hero-bottom { margin: auto 23px 23px; justify-content: center; padding-top: 20px; }
+  .venue-details { text-align: left; }
+  .hero-verse, .scroll-hint { display: none; }
+  .event-band { padding: 29px 18px; }
+  .countdown-numbers { gap: 20px; }
+  .countdown-part { min-width: 53px; }
+  .countdown-value { font-size: 32px; }
+  .countdown-colon { left: -12px; font-size: 25px; }
+  .countdown-note { font-size: 9px; }
+  .petition-section { padding: 52px 23px 37px; }
+  .section-heading h2, .petition-success h2, .closed-experience h2 { font-size: 35px; }
+  .section-heading > p { font-size: 20px; }
+  .desktop-break { display: none; }
+  .prayer-field textarea { padding: 19px 18px 38px; min-height: 220px; font-size: 21px; }
+  .privacy-line { align-items: flex-start; text-align: left; font-size: 10px; }
+  .privacy-line > svg { margin-top: 4px; }
+  .petition-guidance { text-align: left; font-size: 9px; }
+  .submit-prayer { font-size: 10px; padding: 0 17px; gap: 8px; }
+  .scripture-section { padding-bottom: 44px; }
+  .scripture-section blockquote { font-size: 23px; }
+  .site-footer { flex-direction: column; gap: 18px; padding-top: 25px; }
+  .footer-brand { font-size: 16px; }
+  .projection-screen { aspect-ratio: auto; min-height: 100svh; max-height: none; }
+  .projection-main { top: 11%; left: 5%; width: 90%; }
+  .projection-main h1 { font-size: 31px; }
+  .projection-main h1 em { font-size: 90px; }
+  .projection-main .eyebrow { font-size: 10px; }
+  .projection-subtitle { font-size: 25px; margin-bottom: 25px; }
+  .projection-qr { position: relative; right: auto; bottom: auto; margin: 510px auto 90px; }
+  .projection-bottom { bottom: 25px; font-size: 8px; }
+  .fullscreen-control { right: 13px; top: 13px; }
+}
+@media (max-width: 360px) { .hero-content h1 { font-size: 28px; } .hero-section { min-height: 860px; } .hero-cta { gap: 10px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
